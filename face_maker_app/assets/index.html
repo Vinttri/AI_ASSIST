@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Сделай себя</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== editor ===== -->
+<div id="app">
+  <div id="stage">
+    <canvas id="cv" width="1080" height="1350"></canvas>
+    <label class="namebox sk"><span>NAME_</span><input id="name" maxlength="18" placeholder="" autocomplete="off"></label>
+    <div id="tools" class="hidden">
+      <button data-t="small" class="sk">−</button>
+      <button data-t="big" class="sk">+</button>
+      <button data-t="rotl" class="sk">⟲</button>
+      <button data-t="rotr" class="sk">⟳</button>
+      <button data-t="flip" class="sk">⇋</button>
+      <button data-t="up" class="sk" title="вперёд">⤒</button>
+      <button data-t="down" class="sk" title="назад">⤓</button>
+      <button data-t="del" class="sk red">✖</button>
+    </div>
+  </div>
+
+  <div id="palette">
+    <div class="slots">
+      <button id="slotA" class="slot on" title="цвет 1"></button>
+      <button id="slotB" class="slot" title="цвет 2"></button>
+    </div>
+    <div id="blobs"></div>
+  </div>
+  <div class="hint">можно смешивать <button id="mix" class="tog sk">смешать</button> или придумывать <label class="tog sk" id="customLbl">✎ свой<input type="color" id="custom"></label></div>
+
+  <div id="tabs">
+    <button data-tab="hair" class="sk on">Волосы</button>
+    <button data-tab="face" class="sk">Глаза</button>
+    <button data-tab="cloth" class="sk">Одежда</button>
+    <button data-tab="deco" class="sk">Стразы</button>
+    <button data-tab="who" class="sk">Кто?</button>
+    <button data-tab="photo" class="sk">Фото</button>
+  </div>
+
+  <div id="panel"></div>
+
+  <div id="bottom">
+    <button id="nope" class="marker">не надо</button>
+    <div class="price">всего <span class="sk">0€</span></div>
+    <button id="make" class="sk make">Сделать</button>
+  </div>
+</div>
+
+<!-- ===== start screen ===== -->
+<div id="start" class="screen">
+  <div class="doodles"></div>
+  <h1>Сделай<br>себя!</h1>
+  <p class="sub">сфоткай себя и меняй<br>причёску, цвет, глаза, одежду…</p>
+  <button id="goCam" class="sk big">📷 Сфоткать себя</button>
+  <button id="goGal" class="sk big">🖼 Из галереи</button>
+  <button id="goPaper" class="sk big">✏️ Нарисовать без фото</button>
+</div>
+
+<!-- ===== camera ===== -->
+<div id="cam" class="screen hidden">
+  <video id="video" playsinline autoplay muted></video>
+  <div class="camframe"></div>
+  <div class="cambar">
+    <button id="camClose" class="sk round">✖</button>
+    <button id="shoot" class="shoot"></button>
+    <button id="camFlip" class="sk round">🔄</button>
+  </div>
+</div>
+
+<!-- ===== done ===== -->
+<div id="done" class="screen hidden">
+  <h2>MADE ✓</h2>
+  <img id="result" alt="">
+  <div class="row">
+    <button id="share" class="sk big">Отправить</button>
+    <button id="again" class="sk big">Дальше</button>
+  </div>
+</div>
+
+<input type="file" id="file" accept="image/*" hidden>
+<div id="toast"></div>
+
+<script src="draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
